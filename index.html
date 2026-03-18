@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PolaroidMaker — Darkroom Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Special+Elite&family=Caveat:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Film grain overlay -->
+  <div class="grain-overlay"></div>
+
+  <!-- Header -->
+  <header class="lab-header">
+    <div class="film-strip-top">
+      <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+      <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+      <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+      <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+    </div>
+    <div class="header-content">
+      <div class="lab-badge">PHOTO LAB</div>
+      <h1 class="lab-title">Polaroid<span class="title-accent">Maker</span></h1>
+      <p class="lab-subtitle">Instant Photography Studio · Est. 1972</p>
+    </div>
+    <div class="film-strip-bottom">
+      <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+      <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+      <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+      <span class="sprocket"></span><span class="sprocket"></span><span class="sprocket"></span>
+    </div>
+  </header>
+
+  <main class="studio-layout">
+
+    <!-- LEFT: Controls Panel -->
+    <aside class="controls-panel">
+
+      <!-- Upload Zone -->
+      <section class="control-card" id="upload-section">
+        <div class="card-label">
+          <span class="card-number">01</span>
+          <span class="card-title">LOAD FILM</span>
+        </div>
+
+        <!-- Single photo upload -->
+        <div id="upload-single">
+          <div class="upload-zone" id="upload-zone">
+            <input type="file" id="file-input" accept="image/*" hidden />
+            <div class="upload-inner" id="upload-inner">
+              <div class="upload-icon">⬡</div>
+              <p class="upload-text">Drop your photo here</p>
+              <p class="upload-sub">or click to browse</p>
+              <p class="upload-formats">JPG · PNG · WEBP · GIF</p>
+            </div>
+            <div class="upload-preview-wrap" id="upload-preview-wrap" style="display:none;">
+              <img id="upload-thumb" src="" alt="preview" />
+              <button class="change-photo-btn" id="change-photo-btn">Change Photo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filmstrip: 4 individual slots -->
+        <div id="upload-filmstrip" style="display:none;">
+          <p class="filmstrip-upload-hint">Upload one photo per frame</p>
+          <div class="filmstrip-slots">
+            <div class="fs-slot" data-slot="0">
+              <input type="file" class="fs-file-input" accept="image/*" hidden />
+              <div class="fs-slot-empty"><span>01</span><span class="fs-plus">+</span></div>
+              <div class="fs-slot-preview" style="display:none;">
+                <img class="fs-thumb" src="" alt="" />
+                <button class="fs-clear-btn" title="Remove">✕</button>
+              </div>
+            </div>
+            <div class="fs-slot" data-slot="1">
+              <input type="file" class="fs-file-input" accept="image/*" hidden />
+              <div class="fs-slot-empty"><span>02</span><span class="fs-plus">+</span></div>
+              <div class="fs-slot-preview" style="display:none;">
+                <img class="fs-thumb" src="" alt="" />
+                <button class="fs-clear-btn" title="Remove">✕</button>
+              </div>
+            </div>
+            <div class="fs-slot" data-slot="2">
+              <input type="file" class="fs-file-input" accept="image/*" hidden />
+              <div class="fs-slot-empty"><span>03</span><span class="fs-plus">+</span></div>
+              <div class="fs-slot-preview" style="display:none;">
+                <img class="fs-thumb" src="" alt="" />
+                <button class="fs-clear-btn" title="Remove">✕</button>
+              </div>
+            </div>
+            <div class="fs-slot" data-slot="3">
+              <input type="file" class="fs-file-input" accept="image/*" hidden />
+              <div class="fs-slot-empty"><span>04</span><span class="fs-plus">+</span></div>
+              <div class="fs-slot-preview" style="display:none;">
+                <img class="fs-thumb" src="" alt="" />
+                <button class="fs-clear-btn" title="Remove">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layout Picker -->
+      <section class="control-card">
+        <div class="card-label">
+          <span class="card-number">02</span>
+          <span class="card-title">LAYOUT</span>
+        </div>
+        <div class="layout-picker layout-picker--two">
+          <label class="layout-option active" data-layout="single">
+            <input type="radio" name="layout" value="single" checked hidden />
+            <div class="layout-icon">
+              <div class="layout-thumb single-thumb"></div>
+            </div>
+            <span>Single</span>
+          </label>
+          <label class="layout-option" data-layout="filmstrip">
+            <input type="radio" name="layout" value="filmstrip" hidden />
+            <div class="layout-icon">
+              <div class="layout-thumb filmstrip-thumb">
+                <div class="fs-sprockets">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="fs-frames">
+                  <div></div><div></div><div></div><div></div>
+                </div>
+                <div class="fs-sprockets">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <span>Film Strip</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Filter Picker -->
+      <section class="control-card">
+        <div class="card-label">
+          <span class="card-number">03</span>
+          <span class="card-title">FILTER</span>
+        </div>
+        <div class="filter-dial-wrap">
+          <div class="filter-list" id="filter-list">
+            <button class="filter-btn active" data-filter="original">
+              <span class="filter-dot"></span>Original
+            </button>
+            <button class="filter-btn" data-filter="kodachrome">
+              <span class="filter-dot"></span>Kodachrome
+            </button>
+            <button class="filter-btn" data-filter="noir">
+              <span class="filter-dot"></span>Noir
+            </button>
+            <button class="filter-btn" data-filter="golden">
+              <span class="filter-dot"></span>Golden Hour
+            </button>
+            <button class="filter-btn" data-filter="cool">
+              <span class="filter-dot"></span>Cool Mist
+            </button>
+            <button class="filter-btn" data-filter="faded">
+              <span class="filter-dot"></span>Faded
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame Color -->
+      <section class="control-card">
+        <div class="card-label">
+          <span class="card-number">04</span>
+          <span class="card-title">FRAME COLOR</span>
+        </div>
+        <div class="frame-colors" id="frame-colors">
+          <button class="color-swatch active" data-color="classic" style="background:#FDFAF3;" title="Classic White"></button>
+          <button class="color-swatch" data-color="cream" style="background:#F0E6C8;" title="Aged Cream"></button>
+          <button class="color-swatch" data-color="black" style="background:#1A1A1A;" title="Onyx Black"></button>
+          <button class="color-swatch" data-color="pink" style="background:#F2D6D6;" title="Dusty Pink"></button>
+          <button class="color-swatch" data-color="green" style="background:#C8D9C8;" title="Forest Green"></button>
+          <button class="color-swatch" data-color="navy" style="background:#C0C8D8;" title="Navy Mist"></button>
+        </div>
+      </section>
+
+      <!-- Effects Toggles -->
+      <section class="control-card">
+        <div class="card-label">
+          <span class="card-number">05</span>
+          <span class="card-title">EFFECTS</span>
+        </div>
+        <div class="toggles-list">
+          <label class="toggle-row">
+            <span class="toggle-label">Film Grain</span>
+            <div class="toggle-switch">
+              <input type="checkbox" id="toggle-grain" checked />
+              <span class="toggle-track"></span>
+            </div>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-label">Light Leak</span>
+            <div class="toggle-switch">
+              <input type="checkbox" id="toggle-leak" checked />
+              <span class="toggle-track"></span>
+            </div>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-label">Frame Tilt</span>
+            <div class="toggle-switch">
+              <input type="checkbox" id="toggle-tilt" checked />
+              <span class="toggle-track"></span>
+            </div>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-label">Vignette</span>
+            <div class="toggle-switch">
+              <input type="checkbox" id="toggle-vignette" checked />
+              <span class="toggle-track"></span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Caption -->
+      <section class="control-card">
+        <div class="card-label">
+          <span class="card-number">06</span>
+          <span class="card-title">CAPTION</span>
+        </div>
+        <div class="caption-inputs" id="caption-inputs">
+          <input type="text" class="caption-field" data-index="0" placeholder="Write something..." maxlength="40" />
+        </div>
+        <p class="caption-hint">Handwritten on the polaroid bottom strip</p>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT: Preview Area -->
+    <section class="preview-area">
+      <div class="preview-header">
+        <span class="preview-label">DARKROOM PREVIEW</span>
+        <div class="preview-actions">
+          <button class="action-btn" id="shuffle-tilt-btn" title="Reshuffle tilt">↻ Retoss</button>
+        </div>
+      </div>
+
+      <!-- The polaroid preview container -->
+      <div class="preview-stage" id="preview-stage">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-film-icon">
+            <div class="film-canister">
+              <div class="canister-body">
+                <div class="canister-cap"></div>
+                <div class="canister-label">LOAD<br/>PHOTO</div>
+              </div>
+            </div>
+          </div>
+          <p class="empty-text">Load a photo to begin developing</p>
+        </div>
+
+        <div class="polaroids-wrap" id="polaroids-wrap" style="display:none;"></div>
+      </div>
+
+      <!-- Crop hint -->
+      <p class="crop-hint" id="crop-hint" style="display:none;">
+        <span>✦</span> Drag inside the photo to reposition · Scroll to zoom
+      </p>
+
+      <!-- Download -->
+      <div class="download-area" id="download-area" style="display:none;">
+        <div class="print-info">
+          <span class="print-badge">PRINT READY</span>
+          <span class="print-res">Exports at 3× resolution</span>
+        </div>
+        <button class="download-btn" id="download-btn">
+          <span class="download-icon">⬇</span>
+          Download Polaroid
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="lab-footer">
+    <div class="footer-strip">
+      <span class="footer-text">PolaroidMaker · Darkroom Studio · All prints are made with ♥</span>
+    </div>
+  </footer>
+
+  <!-- Hidden canvas for export -->
+  <canvas id="export-canvas" style="display:none;"></canvas>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
